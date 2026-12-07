@@ -8,104 +8,104 @@
 
   const CATALOG = [
     {
-      id: 'md-emerald-blouse',
-      name: 'Stylish Silhouette Silk Blouse',
-      category: 'women',
-      categoryLabel: "Women's Style",
-      price: 145,
-      compareAt: 200,
+      id: 'md-espresso-mug',
+      name: '"Go to the ANT" Espresso Ceramic Mug',
+      category: 'mugs',
+      categoryLabel: 'Ceramic Mugs',
+      price: 24,
+      compareAt: 32,
       badge: 'Best Seller',
-      sizes: ['XS', 'S', 'M', 'L'],
-      image: '../assets/images/product-blouse.jpg',
-      alt: 'Emerald green silk button-down blouse from Moon Dreams By JD'
+      sizes: ['12 oz · Cream Rim'],
+      image: '../assets/images/item-mug-espresso.jpg',
+      alt: 'Espresso brown ceramic mug with Prov. 6:6-7 quote and Moonstar by JD emblem'
     },
     {
-      id: 'md-sand-trench',
-      name: 'Atelier Belted Trench & Tote Set',
-      category: 'women',
-      categoryLabel: 'New Arrival',
-      price: 248,
-      compareAt: 320,
-      badge: 'New In',
-      sizes: ['S', 'M', 'L'],
-      image: '../assets/images/product-trench.jpg',
-      alt: 'Classic sand-beige belted tailored trench coat with structured cream handbag'
+      id: 'md-espresso-bottle',
+      name: '"Go to the ANT" Espresso Insulated Bottle',
+      category: 'tumblers',
+      categoryLabel: 'Travel Bottles',
+      price: 34,
+      compareAt: 45,
+      badge: 'New Arrival',
+      sizes: ['16 oz · Stainless'],
+      image: '../assets/images/item-bottle-espresso.jpg',
+      alt: 'Matte espresso insulated travel bottle with Prov. 6:6-7 quote and Moonstar by JD emblem'
     },
     {
-      id: 'md-plum-wrap-dress',
-      name: 'Moonlit Lavender Midi Wrap Dress',
-      category: 'women',
-      categoryLabel: 'Evening Look',
-      price: 175,
-      compareAt: 230,
-      badge: 'Save 24%',
-      sizes: ['XS', 'S', 'M', 'L'],
-      image: '../assets/images/product-dress.jpg',
-      alt: 'Lavender-plum pleated midi wrap dress on studio display'
-    },
-    {
-      id: 'md-striped-shirt',
-      name: 'Madison Striped Cotton Dress Shirt',
-      category: 'men',
-      categoryLabel: "Men's Couture",
-      price: 118,
-      compareAt: 155,
-      badge: '100% Cotton',
-      sizes: ['S', 'M', 'L', 'XL'],
-      image: '../assets/images/product-shirt.jpg',
-      alt: 'Tailored navy-and-white fine-striped cotton mens dress shirt'
-    },
-    {
-      id: 'md-navy-suit',
-      name: 'Soho Tailored Navy Suit',
-      category: 'men',
-      categoryLabel: 'Workday Wardrobe',
-      price: 420,
-      compareAt: 540,
+      id: 'md-plum-mug',
+      name: '"Go to the ANT" Royal Plum Ceramic Mug',
+      category: 'mugs',
+      categoryLabel: 'Ceramic Mugs',
+      price: 24,
+      compareAt: 32,
       badge: 'Signature',
-      sizes: ['38R', '40R', '42R', '44R'],
-      image: '../assets/images/product-suit.jpg',
-      alt: 'Tailored midnight-navy wool suit jacket over crisp white shirt and grey tie'
+      sizes: ['12 oz · Gloss Plum'],
+      image: '../assets/images/item-mug-plum.jpg',
+      alt: 'Deep royal plum ceramic mug with Prov. 6:6-7 quote and Moonstar by JD emblem'
     },
     {
-      id: 'md-camel-overcoat',
-      name: 'Fifth Ave Camel Wool Overcoat',
-      category: 'men',
-      categoryLabel: 'Winter Edit',
-      price: 340,
-      compareAt: 485,
-      badge: 'Up to 30% Off',
-      sizes: ['S', 'M', 'L', 'XL'],
-      image: '../assets/images/product-overcoat.jpg',
-      alt: 'Camel double-breasted wool overcoat layered over cream fine-knit turtleneck'
+      id: 'md-black-tumbler',
+      name: '"Go to the ANT" Matte Black Travel Tumbler',
+      category: 'tumblers',
+      categoryLabel: 'Travel Tumblers',
+      price: 32,
+      compareAt: 42,
+      badge: 'Top Rated',
+      sizes: ['16 oz · Flip Lid'],
+      image: '../assets/images/item-tumbler-black.jpg',
+      alt: 'Matte black insulated travel tumbler with Prov. 6:6-7 quote and Moonstar by JD emblem'
     },
     {
-      id: 'md-saffron-blazer',
-      name: 'Autumn Saffron Tailored Blazer',
-      category: 'women',
-      categoryLabel: 'Flash Sale',
-      price: 165,
-      compareAt: 330,
-      badge: '50% Off',
-      sizes: ['XS', 'S', 'M', 'L'],
-      image: '../assets/images/product-blazer.jpg',
-      alt: 'Tailored saffron-mustard single-breasted wool blazer'
+      id: 'md-brown-tote',
+      name: '"Go to the ANT" Chestnut Canvas Tote Bag',
+      category: 'totes',
+      categoryLabel: 'Canvas Totes',
+      price: 38,
+      compareAt: 48,
+      badge: 'Popular',
+      sizes: ['15" × 13" · Canvas'],
+      image: '../assets/images/item-tote-brown.jpg',
+      alt: 'Chestnut brown heavy canvas tote bag with Prov. 6:6-7 quote and Moonstar Dreams by JD logo'
     },
     {
-      id: 'md-kids-capsule',
-      name: 'Junior Denim & Pastel Knit Duo',
-      category: 'kids',
-      categoryLabel: "Kids' Styles",
-      price: 88,
-      compareAt: 115,
-      badge: 'Family Edit',
-      sizes: ['4Y', '6Y', '8Y', '10Y'],
-      image: '../assets/images/product-kids.jpg',
-      alt: 'Kids indigo denim jacket and pastel lavender knit cardigan duo'
+      id: 'md-black-tote',
+      name: '"Go to the ANT" Classic Black Canvas Tote Bag',
+      category: 'totes',
+      categoryLabel: 'Canvas Totes',
+      price: 38,
+      compareAt: 48,
+      badge: 'Everyday',
+      sizes: ['15" × 13" · Canvas'],
+      image: '../assets/images/item-tote-black.jpg',
+      alt: 'Classic black heavy canvas tote bag with Prov. 6:6-7 quote and Moonstar Dreams by JD logo'
+    },
+    {
+      id: 'md-set-espresso',
+      name: 'Espresso Mug & Insulated Bottle Gift Set',
+      category: 'sets',
+      categoryLabel: 'Gift Sets',
+      price: 52,
+      compareAt: 77,
+      badge: 'Save 32%',
+      sizes: ['2-Piece Duo Set'],
+      image: '../assets/images/item-set-espresso.jpg',
+      alt: 'Matching espresso ceramic mug and insulated travel bottle duo gift set'
+    },
+    {
+      id: 'md-set-plum',
+      name: 'Royal Plum Mug & Black Tumbler Gift Set',
+      category: 'sets',
+      categoryLabel: 'Gift Sets',
+      price: 50,
+      compareAt: 74,
+      badge: 'Save 32%',
+      sizes: ['2-Piece Duo Set'],
+      image: '../assets/images/item-set-plum.jpg',
+      alt: 'Matching royal plum ceramic mug and matte black tumbler duo gift set'
     }
   ];
 
-  const storageKey = 'moon_dreams_bag_v1';
+  const storageKey = 'moon_dreams_bag_v2';
   let bag = loadBag();
 
   function loadBag() {
@@ -257,7 +257,7 @@
       grid.innerHTML = visible.map((item) => `
         <article class="product-card" data-category="${item.category}">
           <div class="product-media">
-            <img src="${item.image}" alt="${item.alt}" class="${item.id === 'md-kids-capsule' ? 'is-contain' : ''}">
+            <img src="${item.image}" alt="${item.alt}">
             <span class="product-badge">${item.badge}</span>
             <button type="button" class="product-quick-add" data-add-to-bag="${item.id}" aria-label="Add ${item.name} to shopping bag">
               + Add to Bag
@@ -285,9 +285,10 @@
     }
 
     function setFilter(nextFilter) {
-      activeFilter = nextFilter;
+      const valid = new Set(['all', ...CATALOG.map((item) => item.category)]);
+      activeFilter = valid.has(nextFilter) ? nextFilter : 'all';
       filterBtns.forEach((btn) => {
-        const isCurrent = btn.getAttribute('data-filter') === nextFilter;
+        const isCurrent = btn.getAttribute('data-filter') === activeFilter;
         btn.classList.toggle('is-active', isCurrent);
         btn.setAttribute('aria-pressed', String(isCurrent));
       });
@@ -377,7 +378,7 @@
           <img src="${item.image}" alt="${item.alt}">
           <div class="bag-item-details">
             <h4>${item.name}</h4>
-            <span class="bag-item-meta">Size ${entry.size} · ${formatMoney(item.price)}</span>
+            <span class="bag-item-meta">${entry.size} · ${formatMoney(item.price)}</span>
             <div class="bag-qty">
               <button type="button" data-bag-dec="${item.id}" aria-label="Decrease quantity">−</button>
               <span>${entry.qty}</span>
@@ -486,7 +487,7 @@
         : CATALOG.slice(0, 4);
 
       if (matches.length === 0) {
-        resultsEl.innerHTML = '<p class="search-empty">No matching pieces found. Try searching "silk", "trench", "suit", or "kids".</p>';
+        resultsEl.innerHTML = '<p class="search-empty">No matching items found. Try searching "mug", "tumbler", "bottle", or "tote".</p>';
         return;
       }
 

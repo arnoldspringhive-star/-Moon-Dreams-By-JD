@@ -127,17 +127,18 @@
   flex-shrink: 0;
 }
 
-.c2-logo-mark {
-  width: 44px;
-  height: 44px;
-  color: var(--bronze);
+.c2-logo-img {
+  height: 42px;
+  width: auto;
+  max-width: 205px;
+  object-fit: contain;
 }
 
-.c2-logo-text {
-  font-size: 1.12rem;
-  font-weight: 500;
-  line-height: 1.15;
-  color: var(--noir);
+.c2-logo-img-footer {
+  height: 44px;
+  width: auto;
+  max-width: 215px;
+  object-fit: contain;
 }
 
 .c2-nav-links {
@@ -941,13 +942,9 @@
     gap: 0.45rem;
   }
 
-  .c2-logo-mark {
-    width: 32px;
-    height: 32px;
-  }
-
-  .c2-logo-text {
-    font-size: 0.92rem;
+  .c2-logo-img {
+    height: 30px;
+    max-width: 145px;
   }
 
   .c2-hero-wrap {
