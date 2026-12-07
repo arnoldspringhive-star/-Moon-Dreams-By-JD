@@ -1,0 +1,974 @@
+/* ==========================================================================
+   Concept 2: Warm Champagne Boutique Edition
+   Faithfully adapts client Mockup Options 3 & 4 (home_3 + home_4)
+   Palette: #F7E8D0 (Warm Champagne), #FAF4EA (Soft Ivory), #FFFFFF (Cards/Nav),
+            #111111 (Noir Headings & CTAs), #9A6B2F (High-Contrast Antique Bronze)
+   Typography: Euphoria Script + Libre Baskerville + Poppins
+   ========================================================================== */
+
+:root {
+  --champagne: #F7E8D0;
+  --champagne-soft: #FAF4EA;
+  --champagne-deep: #EBD3AE;
+  --bronze: #8E622B;
+  --noir: #121110;
+  --ink: #171512;
+  --ink-muted: #5C5349;
+  --accent-strong: #121110;
+  --badge-bg: #8E622B;
+  --icon-ink: #121110;
+  --icon-hover-bg: rgba(142, 98, 43, 0.12);
+  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Libre Baskerville', Georgia, serif;
+  --font-script: 'Euphoria Script', cursive;
+  --card-radius: 18px;
+}
+
+/* Warm Champagne Top Bar */
+.c2-utility-bar {
+  background: var(--champagne);
+  color: var(--ink);
+  font-size: 0.84rem;
+  border-bottom: 1px solid rgba(18, 17, 16, 0.08);
+}
+
+.c2-utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  flex-wrap: wrap;
+}
+
+.c2-contact-list {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  flex-wrap: wrap;
+}
+
+.c2-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+}
+
+.c2-contact-item:hover {
+  text-decoration: underline;
+}
+
+.c2-social-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.c2-social-square {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: #ffffff;
+}
+
+.c2-social-square.fb { background: #1877F2; }
+.c2-social-square.tw { background: #1DA1F2; }
+.c2-social-square.yt { background: #E62117; }
+
+/* Hero Wrapper with Floating Rounded White Navbar (signature of Option 4) */
+.c2-hero-wrap {
+  position: relative;
+  background: var(--champagne);
+  padding: 1.25rem 0 6.5rem;
+  overflow: hidden;
+}
+
+/* Subtle organic outline blobs matching Options 3 & 4 without cluttering text */
+.c2-blob {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.c2-blob-left {
+  width: 240px;
+  left: -60px;
+  bottom: 40px;
+}
+
+.c2-blob-right {
+  width: 260px;
+  right: -40px;
+  top: 70px;
+}
+
+/* Floating Rounded Navbar */
+.c2-nav-shell {
+  position: relative;
+  z-index: 50;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 0.75rem 1.45rem;
+  box-shadow: 0 14px 36px rgba(45, 32, 16, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.c2-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.c2-logo-mark {
+  width: 44px;
+  height: 44px;
+  color: var(--bronze);
+}
+
+.c2-logo-text {
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--noir);
+}
+
+.c2-nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+
+.c2-nav-links a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #352f28;
+  white-space: nowrap;
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.c2-nav-links a:hover,
+.c2-nav-links a.is-active {
+  color: var(--noir);
+  border-bottom-color: var(--bronze);
+}
+
+.c2-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+/* Hero Grid */
+.c2-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 2.5rem;
+  padding-top: 2.75rem;
+}
+
+.c2-script-eyebrow {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  color: var(--noir);
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+
+.c2-hero-title {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.13;
+  color: var(--noir);
+}
+
+.c2-hero-desc {
+  margin: 0 0 1.85rem;
+  font-size: 1rem;
+  color: #3f3830;
+  max-width: 48ch;
+}
+
+.c2-hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.c2-btn-noir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.88rem 1.9rem;
+  border-radius: 999px;
+  border: 2px solid var(--noir);
+  background: var(--noir);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.c2-btn-noir:hover {
+  background: #2b2723;
+  transform: translateY(-2px);
+}
+
+.c2-btn-cream {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--noir);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--noir);
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.c2-btn-cream:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.c2-hero-media {
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(45, 32, 16, 0.14);
+  background: var(--champagne);
+  aspect-ratio: 4 / 3;
+}
+
+.c2-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* Overlapping 3-Column Trust Strip (from Option 4) */
+.c2-trust-section {
+  position: relative;
+  z-index: 10;
+  margin-top: -3.5rem;
+  padding-bottom: 2rem;
+}
+
+.c2-trust-card {
+  background: #FAF9F7;
+  border-radius: 22px;
+  border: 1px solid rgba(18, 17, 16, 0.08);
+  box-shadow: 0 18px 40px rgba(32, 24, 14, 0.08);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 1.6rem 1.25rem;
+  gap: 1.5rem;
+}
+
+.c2-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.c2-trust-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--champagne);
+  color: var(--bronze);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.c2-trust-item h3 {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--noir);
+}
+
+.c2-trust-item p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Section Typography */
+.c2-section {
+  padding: 4.25rem 0;
+}
+
+.c2-section-champagne {
+  background: var(--champagne-soft);
+}
+
+.c2-section-head {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 2.5rem;
+}
+
+.c2-section-script {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--bronze);
+  line-height: 1.1;
+}
+
+.c2-section-title {
+  margin: 0.15rem 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 700;
+  color: var(--noir);
+  line-height: 1.2;
+}
+
+.c2-section-desc {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+/* Asymmetric Bento Categories Grid (from Option 3, populating Option 4's Categories) */
+.c2-bento-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  grid-template-rows: 245px 245px;
+  gap: 1.25rem;
+}
+
+.c2-bento-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #ffffff;
+  background: var(--champagne);
+}
+
+.c2-bento-card.is-tall {
+  grid-row: 1 / span 2;
+}
+
+.c2-bento-card.is-wide {
+  grid-column: 2 / span 2;
+}
+
+.c2-bento-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.45s ease;
+}
+
+.c2-bento-card:hover img {
+  transform: scale(1.04);
+}
+
+.c2-bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0.08) 25%, rgba(18, 17, 16, 0.82) 100%);
+}
+
+.c2-bento-content {
+  position: relative;
+  z-index: 2;
+}
+
+.c2-bento-tag {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(247, 232, 208, 0.95);
+  color: var(--noir);
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.c2-bento-content h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+}
+
+/* 3-Column Framed Promotional Sale Cards (from Option 4) */
+.c2-promo-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.c2-promo-card {
+  background: var(--champagne);
+  border-radius: 22px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  border: 1px solid rgba(18, 17, 16, 0.07);
+}
+
+.c2-promo-frame {
+  border: 1.5px solid var(--noir);
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #ffffff;
+}
+
+.c2-promo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.c2-promo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.c2-promo-meta span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bronze);
+}
+
+.c2-promo-meta h3 {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--noir);
+}
+
+.c2-btn-noir-sm {
+  padding: 0.62rem 1.2rem;
+  border-radius: 999px;
+  background: var(--noir);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+
+.c2-btn-noir-sm:hover {
+  background: #2f2b26;
+}
+
+/* Work Process 4-Step Cards (fixes Option 4's "This is the heading" x4) */
+.c2-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.c2-process-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.75rem 1.4rem;
+  border: 1px solid rgba(18, 17, 16, 0.09);
+  text-align: center;
+}
+
+.c2-process-step {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem;
+  border-radius: 999px;
+  background: var(--champagne);
+  color: var(--noir);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c2-process-card h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--noir);
+}
+
+.c2-process-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+}
+
+/* Featured Offer Live Countdown Banner (from Option 4, perfectly equal circles) */
+.c2-offer-banner {
+  background: var(--champagne);
+  border-radius: 28px;
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.c2-countdown-row {
+  display: grid;
+  grid-template-columns: repeat(4, 82px);
+  gap: 0.9rem;
+  margin: 1.5rem 0 1.85rem;
+}
+
+.c2-cd-circle {
+  width: 82px;
+  height: 82px;
+  border-radius: 999px;
+  background: #FAF5EB;
+  border: 1px solid rgba(18, 17, 16, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.c2-cd-circle strong {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: var(--noir);
+}
+
+.c2-cd-circle span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.c2-offer-media {
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-height: 440px;
+  width: 100%;
+}
+
+.c2-offer-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Testimonials Carousel (from Option 4, real verified shopper reviews) */
+.c2-testimonials-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.c2-test-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.c2-test-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 17, 16, 0.22);
+  background: #ffffff;
+  color: var(--noir);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.c2-test-arrow:hover {
+  background: var(--noir);
+  color: #ffffff;
+}
+
+.c2-testimonials-viewport {
+  overflow: hidden;
+}
+
+.c2-testimonials-track {
+  display: flex;
+  transition: transform 0.35s ease;
+}
+
+.testimonial-card {
+  flex: 0 0 calc(100% / 3);
+  padding: 0 0.65rem;
+}
+
+.c2-test-inner {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.75rem;
+  height: 100%;
+  border: 1px solid rgba(18, 17, 16, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.c2-stars {
+  color: #C78D20;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+}
+
+.c2-test-quote {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #3a342e;
+  flex: 1;
+}
+
+.c2-test-author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.c2-author-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: var(--champagne);
+  color: var(--noir);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.c2-test-author strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--noir);
+}
+
+.c2-test-author span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.c2-test-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.test-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: rgba(18, 17, 16, 0.22);
+  cursor: pointer;
+}
+
+.test-dot.is-active {
+  width: 26px;
+  background: var(--noir);
+}
+
+/* Fashion Experts Contact Banner (from Option 4, image NEVER overlaps Submit Now) */
+.c2-expert-banner {
+  background: var(--champagne);
+  border-radius: 28px;
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.c2-inline-form {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.c2-inline-form input {
+  flex: 1 1 240px;
+  padding: 0.9rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 17, 16, 0.16);
+  background: #ffffff;
+  color: var(--noir);
+}
+
+.c2-expert-media {
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.c2-expert-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+}
+
+/* 4-Column White Footer + Warm Champagne Copyright Bar */
+.c2-footer {
+  background: #ffffff;
+  color: var(--noir);
+  border-top: 1px solid rgba(18, 17, 16, 0.08);
+  padding-top: 4rem;
+}
+
+.c2-footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.15fr;
+  gap: 2.25rem;
+  padding-bottom: 3rem;
+}
+
+.c2-footer h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(18, 17, 16, 0.12);
+}
+
+.c2-footer p {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.c2-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.c2-footer-list a {
+  font-size: 0.9rem;
+  color: #3a342e;
+}
+
+.c2-footer-list a:hover {
+  color: var(--noir);
+  text-decoration: underline;
+}
+
+.c2-footer-socials {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.15rem;
+}
+
+.c2-footer-social-noir {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--noir);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c2-copyright {
+  background: var(--champagne);
+  color: var(--noir);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet <= 1024px, Mobile <= 680px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .c2-nav-links {
+    display: none;
+  }
+
+  .c2-hero-wrap {
+    padding-bottom: 4.5rem;
+  }
+
+  .c2-hero-grid,
+  .c2-offer-banner,
+  .c2-expert-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c2-trust-section {
+    margin-top: -2rem;
+  }
+
+  .c2-trust-card {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .c2-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .c2-bento-card,
+  .c2-bento-card.is-tall,
+  .c2-bento-card.is-wide {
+    grid-row: auto;
+    grid-column: auto;
+    min-height: 250px;
+  }
+
+  .c2-promo-trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .c2-promo-card {
+    padding: 1rem;
+  }
+
+  .c2-process-grid,
+  .c2-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .testimonial-card {
+    flex: 0 0 50%;
+  }
+}
+
+@media (max-width: 680px) {
+  .c2-utility-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .c2-contact-list {
+    justify-content: center;
+    gap: 0.5rem 0.9rem;
+  }
+
+  .c2-nav-shell {
+    padding: 0.65rem 1rem;
+    border-radius: 14px;
+    gap: 0.5rem;
+  }
+
+  .c2-nav-actions {
+    gap: 0.2rem;
+  }
+
+  .c2-nav-actions .icon-action-btn,
+  .c2-nav-actions .mobile-toggle-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .c2-logo {
+    gap: 0.45rem;
+  }
+
+  .c2-logo-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .c2-logo-text {
+    font-size: 0.92rem;
+  }
+
+  .c2-hero-wrap {
+    padding-bottom: 2.5rem;
+  }
+
+  .c2-trust-section {
+    margin-top: 1rem;
+  }
+
+  .c2-trust-card,
+  .c2-bento-grid,
+  .c2-promo-trio,
+  .c2-process-grid,
+  .c2-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c2-offer-banner,
+  .c2-expert-banner {
+    padding: 1.5rem;
+  }
+
+  .c2-countdown-row {
+    grid-template-columns: repeat(2, 82px);
+  }
+
+  .testimonial-card {
+    flex: 0 0 100%;
+  }
+}
