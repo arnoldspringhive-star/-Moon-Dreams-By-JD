@@ -369,8 +369,8 @@
 /* Asymmetric Bento Categories Grid (from Option 3, populating Option 4's Categories) */
 .c2-bento-grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr;
-  grid-template-rows: 245px 245px;
+  grid-template-columns: 1.05fr 1fr 1fr;
+  grid-template-rows: 325px 305px;
   gap: 1.25rem;
 }
 
@@ -378,12 +378,14 @@
   position: relative;
   border-radius: 22px;
   overflow: hidden;
-  padding: 1.65rem;
+  padding: 1.15rem;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  color: #ffffff;
+  justify-content: space-between;
+  gap: 0.9rem;
+  color: var(--noir);
   background: var(--champagne);
+  border: 1px solid rgba(18, 17, 16, 0.08);
 }
 
 .c2-bento-card.is-tall {
@@ -392,49 +394,114 @@
 
 .c2-bento-card.is-wide {
   grid-column: 2 / span 2;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 1.35rem;
 }
 
-.c2-bento-card img {
-  position: absolute;
-  inset: 0;
+.c2-bento-media {
+  position: relative;
+  border-radius: 14px;
+  border: 1.5px solid rgba(18, 17, 16, 0.2);
+  overflow: hidden;
+  background: #faf4ea;
+  padding: 0.45rem;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c2-bento-card.is-tall .c2-bento-media {
+  flex: 0 0 auto;
   width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.c2-bento-card.is-wide .c2-bento-media {
+  flex: 0 0 58%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+}
+
+.c2-bento-media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(18, 17, 16, 0.08);
   transition: transform 0.45s ease;
 }
 
-.c2-bento-card:hover img {
-  transform: scale(1.04);
-}
-
-.c2-bento-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(18, 17, 16, 0.08) 25%, rgba(18, 17, 16, 0.82) 100%);
+.c2-bento-card:hover .c2-bento-media img {
+  transform: scale(1.03);
 }
 
 .c2-bento-content {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.c2-bento-card.is-tall .c2-bento-content {
+  flex: 1;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.35rem 0.25rem;
+}
+
+.c2-bento-card.is-wide .c2-bento-content {
+  flex: 1;
+  justify-content: center;
+  gap: 0.9rem;
+  padding-right: 0.4rem;
+}
+
+.c2-bento-content.is-compact {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.c2-bento-copy {
+  min-width: 0;
 }
 
 .c2-bento-tag {
   display: inline-block;
-  padding: 0.25rem 0.65rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 999px;
-  background: rgba(247, 232, 208, 0.95);
-  color: var(--noir);
-  font-size: 0.74rem;
+  background: rgba(154, 108, 56, 0.14);
+  color: #7a5022;
+  font-size: 0.72rem;
   font-weight: 700;
-  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
 }
 
 .c2-bento-content h3 {
-  margin: 0 0 0.75rem;
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.32rem;
+  line-height: 1.2;
+  color: var(--noir);
+}
+
+.c2-bento-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
 }
 
 /* 3-Column Framed Promotional Sale Cards (from Option 4) */
@@ -459,15 +526,15 @@
   border: 1.5px solid var(--noir);
   border-radius: 14px;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: #ffffff;
+  aspect-ratio: 1 / 1;
+  background: #faf4ea;
 }
 
 .c2-promo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: center;
 }
 
 .c2-promo-meta {
@@ -889,7 +956,37 @@
   .c2-bento-card.is-wide {
     grid-row: auto;
     grid-column: auto;
-    min-height: 250px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    padding: 1rem;
+  }
+
+  .c2-bento-card.is-tall .c2-bento-media,
+  .c2-bento-card.is-wide .c2-bento-media,
+  .c2-bento-media {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .c2-bento-card.is-tall .c2-bento-content,
+  .c2-bento-card.is-wide .c2-bento-content,
+  .c2-bento-content {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+  }
+
+  .c2-bento-note {
+    display: none;
+  }
+
+  .c2-bento-content h3 {
+    font-size: 1.15rem;
   }
 
   .c2-promo-trio {
