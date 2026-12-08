@@ -178,10 +178,10 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: center;
   gap: 1.5rem;
-  padding-top: 1.5rem;
+  padding-top: 1.75rem;
 }
 
 .c2-script-eyebrow {
@@ -261,7 +261,7 @@
 
 .c2-hero-media {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   background: transparent;
   border: none;
@@ -269,12 +269,14 @@
 }
 
 .c2-hero-media img {
-  width: auto;
-  max-width: 100%;
-  height: clamp(460px, 44vw, 620px);
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  max-height: 480px;
   object-fit: contain;
-  object-position: bottom center;
-  filter: drop-shadow(0 20px 30px rgba(62, 42, 18, 0.18));
+  object-position: center bottom;
+  filter: drop-shadow(0 20px 30px rgba(62, 42, 18, 0.2));
 }
 
 /* Overlapping 3-Column Trust Strip (from Option 4) */
@@ -934,7 +936,8 @@
   }
 
   .c2-hero-media img {
-    height: clamp(360px, 54vw, 480px);
+    max-width: 580px;
+    max-height: 380px;
   }
 
   .c2-trust-section {
@@ -1049,7 +1052,8 @@
   }
 
   .c2-hero-media img {
-    height: clamp(310px, 82vw, 400px);
+    max-width: 100%;
+    max-height: 260px;
   }
 
   .c2-trust-section {

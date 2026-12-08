@@ -371,10 +371,11 @@
 .c1-hero-visual {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem;
+  gap: 0.75rem;
   align-items: end;
   justify-items: center;
-  align-self: end;
+  align-self: center;
+  padding-bottom: 4.25rem;
 }
 
 .c1-hero-visual.is-single {
@@ -391,20 +392,25 @@
 }
 
 .c1-hero-cutout.is-secondary {
-  transform: translateX(-8px);
+  transform: none;
 }
 
 .c1-hero-cutout img {
+  display: block;
   width: auto;
   max-width: 100%;
-  height: clamp(390px, 37vw, 540px);
+  height: auto;
+  max-height: clamp(290px, 32vw, 410px);
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 18px 28px rgba(24, 10, 44, 0.34));
 }
 
 .c1-hero-visual.is-single .c1-hero-cutout img {
-  height: clamp(360px, 34vw, 500px);
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  max-height: 430px;
 }
 
 .c1-hero-controls {
@@ -1057,7 +1063,7 @@
   }
 
   .c1-hero-slide {
-    padding: 2.5rem 0 4rem;
+    padding: 2.5rem 0 4.5rem;
   }
 
   .c1-hero-copy {
@@ -1065,17 +1071,19 @@
   }
 
   .c1-hero-visual {
-    max-width: 540px;
+    max-width: 560px;
     width: 100%;
     margin-inline: auto;
+    padding-bottom: 0;
   }
 
   .c1-hero-cutout img {
-    height: clamp(290px, 46vw, 410px);
+    max-height: clamp(250px, 38vw, 340px);
   }
 
   .c1-hero-visual.is-single .c1-hero-cutout img {
-    height: clamp(270px, 42vw, 380px);
+    max-width: 480px;
+    max-height: 360px;
   }
 
   .c1-services-grid {
@@ -1140,12 +1148,13 @@
   }
 
   .c1-hero-slide {
-    padding: 2.25rem 0 4rem;
+    padding: 2.25rem 0 4.5rem;
   }
 
   .c1-hero-visual {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.25rem;
+    gap: 0.5rem;
+    padding-bottom: 0;
   }
 
   .c1-hero-cutout.is-secondary {
@@ -1153,11 +1162,12 @@
   }
 
   .c1-hero-cutout img {
-    height: clamp(230px, 60vw, 300px);
+    max-height: clamp(190px, 50vw, 250px);
   }
 
   .c1-hero-visual.is-single .c1-hero-cutout img {
-    height: clamp(230px, 58vw, 290px);
+    max-width: 100%;
+    max-height: 270px;
   }
 
   .c1-services-grid,
