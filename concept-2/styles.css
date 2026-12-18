@@ -457,6 +457,12 @@
   height: 100%;
 }
 
+.c2-bento-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .c2-bento-media img {
   max-width: 100%;
   max-height: 100%;
@@ -471,6 +477,27 @@
 
 .c2-bento-card:hover .c2-bento-media img {
   transform: scale(1.03);
+}
+
+@media (min-width: 1025px) {
+  .c2-bento-media {
+    padding: 0.5rem;
+  }
+
+  .c2-bento-media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .c2-bento-media img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
 }
 
 .c2-bento-content {
@@ -1276,6 +1303,10 @@
   .c2-bento-media {
     aspect-ratio: auto;
     padding: 0.55rem;
+  }
+
+  .c2-bento-media picture {
+    height: auto;
   }
 
   .c2-bento-media img {
