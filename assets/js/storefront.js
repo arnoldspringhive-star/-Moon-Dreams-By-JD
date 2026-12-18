@@ -6,7 +6,11 @@
 (() => {
   'use strict';
 
-  const CATALOG = [
+  const bodyDataset = (document.body && document.body.dataset) ? document.body.dataset : {};
+  const brandName = bodyDataset.brandName || 'Moon Dreams';
+  const imagePrefix = bodyDataset.imagePrefix || '';
+
+  const RAW_CATALOG = [
     {
       id: 'md-espresso-mug',
       name: '"Go to the ANT" Espresso Ceramic Mug',
@@ -104,6 +108,14 @@
       alt: 'Matching royal plum ceramic mug and matte black tumbler duo gift set'
     }
   ];
+
+  const CATALOG = RAW_CATALOG.map((item) => ({
+    ...item,
+    image: imagePrefix ? item.image.replace('../assets/images/', `../assets/images/${imagePrefix}`) : item.image,
+    alt: bodyDataset.brandName
+      ? item.alt.replace(/Moonstar(?:\s+Dreams)?\s+by\s+JD/gi, `${brandName} by JD`)
+      : item.alt
+  }));
 
   const storageKey = 'moon_dreams_bag_v2';
   let bag = loadBag();
@@ -363,7 +375,7 @@
     if (!listEl || !subtotalEl) return;
 
     if (bag.length === 0) {
-      listEl.innerHTML = '<p class="bag-empty">Your Moon Dreams shopping bag is currently empty. Explore our curated collections to add pieces.</p>';
+      listEl.innerHTML = `<p class="bag-empty">Your ${brandName} shopping bag is currently empty. Explore our curated collections to add pieces.</p>`;
       subtotalEl.textContent = formatMoney(0);
       return;
     }

@@ -125,20 +125,49 @@
   align-items: center;
   gap: 0.65rem;
   flex-shrink: 0;
+  text-decoration: none;
+  color: var(--noir);
 }
 
-.c2-logo-img {
-  height: 42px;
-  width: auto;
-  max-width: 205px;
-  object-fit: contain;
+.c2-logo-mark {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: block;
 }
 
-.c2-logo-img-footer {
-  height: 44px;
-  width: auto;
-  max-width: 215px;
-  object-fit: contain;
+.c2-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
+
+.c2-brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--noir);
+  white-space: nowrap;
+}
+
+.c2-brand-sub {
+  margin-top: 0.16rem;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.c2-logo-footer .c2-logo-mark {
+  width: 40px;
+  height: 40px;
+}
+
+.c2-logo-footer .c2-brand-title {
+  font-size: 1.28rem;
 }
 
 .c2-nav-links {
@@ -270,13 +299,14 @@
 
 .c2-hero-media img {
   display: block;
-  width: 100%;
-  max-width: 650px;
+  width: auto;
+  max-width: 100%;
   height: auto;
-  max-height: 480px;
-  object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 20px 30px rgba(62, 42, 18, 0.2));
+  max-height: 530px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(18, 17, 16, 0.14);
+  background: var(--champagne-soft);
+  box-shadow: 0 22px 44px rgba(45, 32, 16, 0.16);
 }
 
 /* Overlapping 3-Column Trust Strip (from Option 4) */
@@ -632,6 +662,38 @@
   align-items: center;
 }
 
+.c2-offer-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.c2-limited-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background: var(--champagne-soft);
+  border: 1px solid rgba(142, 98, 43, 0.42);
+  color: var(--bronze);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.c2-offer-promo-text {
+  margin: 0 0 0.75rem;
+  color: #3f3830;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  max-width: 48ch;
+}
+
 .c2-countdown-row {
   display: grid;
   grid-template-columns: repeat(4, 82px);
@@ -936,8 +998,8 @@
   }
 
   .c2-hero-media img {
-    max-width: 580px;
-    max-height: 380px;
+    max-width: 100%;
+    max-height: 460px;
   }
 
   .c2-trust-section {
@@ -1023,28 +1085,37 @@
   }
 
   .c2-nav-shell {
-    padding: 0.65rem 1rem;
+    padding: 0.6rem 0.85rem;
     border-radius: 14px;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .c2-nav-actions {
-    gap: 0.2rem;
+    gap: 0.15rem;
   }
 
   .c2-nav-actions .icon-action-btn,
   .c2-nav-actions .mobile-toggle-btn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
 
   .c2-logo {
-    gap: 0.45rem;
+    gap: 0.42rem;
   }
 
-  .c2-logo-img {
-    height: 30px;
-    max-width: 145px;
+  .c2-logo-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .c2-brand-title {
+    font-size: 0.92rem;
+  }
+
+  .c2-brand-sub {
+    font-size: 0.54rem;
+    letter-spacing: 0.2em;
   }
 
   .c2-hero-wrap {
@@ -1052,8 +1123,8 @@
   }
 
   .c2-hero-media img {
-    max-width: 100%;
-    max-height: 260px;
+    max-width: min(100%, 320px);
+    max-height: 430px;
   }
 
   .c2-trust-section {

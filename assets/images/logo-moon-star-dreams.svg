@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 56" role="img" aria-label="Moon Star Dreams By JD">
+  <!-- Minimal outline Crescent Moon & single outline 5-point Star: zero swirls, zero solid fills, zero shading -->
+  <g fill="none" stroke="#8E622B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 13.61A16 16 0 1 0 29 42.39A14.39 14.39 0 0 1 29 13.61Z"/>
+    <polygon points="31.5,22.4 32.85,26.14 36.83,26.27 33.69,28.71 34.79,32.53 31.5,30.3 28.21,32.53 29.31,28.71 26.17,26.27 30.15,26.14"/>
+  </g>
+  <text x="56" y="29" font-family="'Libre Baskerville', Georgia, serif" font-size="19.5" font-weight="700" letter-spacing="0.8" fill="#121110">Moon Star Dreams</text>
+  <text x="57.5" y="43" font-family="'Poppins', sans-serif" font-size="9.5" font-weight="600" letter-spacing="3.2" fill="#8E622B">BY JD</text>
+</svg>
