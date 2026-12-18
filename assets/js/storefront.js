@@ -110,13 +110,18 @@
     }
   ];
 
-  const CATALOG = RAW_CATALOG.map((item) => ({
-    ...item,
-    image: imagePrefix ? item.image.replace('../assets/images/', `../assets/images/${imagePrefix}`) : item.image,
-    alt: bodyDataset.brandName
-      ? item.alt.replace(/Moonstar(?:\s+Dreams)?\s+by\s+JD/gi, `${brandName} by JD`)
-      : item.alt
-  }));
+  const CATALOG = RAW_CATALOG.map((item) => {
+    const isLimitedPiece = bodyDataset.includeLimited === 'true' && item.id === 'md-brown-tote';
+    return {
+      ...item,
+      badge: isLimitedPiece ? 'Limited Edition' : item.badge,
+      limited: isLimitedPiece,
+      image: imagePrefix ? item.image.replace('../assets/images/', `../assets/images/${imagePrefix}`) : item.image,
+      alt: bodyDataset.brandName
+        ? item.alt.replace(/Moonstar(?:\s+Dreams)?\s+by\s+JD/gi, `${brandName} by JD`)
+        : item.alt
+    };
+  });
 
   const storageKey = 'moon_dreams_bag_v2';
   let bag = loadBag();
@@ -261,7 +266,9 @@
     function render() {
       const filtered = activeFilter === 'all'
         ? CATALOG
-        : CATALOG.filter((item) => item.category === activeFilter);
+        : activeFilter === 'limited'
+          ? CATALOG.filter((item) => item.limited)
+          : CATALOG.filter((item) => item.category === activeFilter);
 
       const visible = (!showAll && activeFilter === 'all' && expandBtn)
         ? filtered.slice(0, 4)
@@ -270,7 +277,7 @@
       grid.innerHTML = visible.map((item) => `
         <article class="product-card" data-category="${item.category}">
           <div class="product-media">
-            <img src="${item.image}" alt="${item.alt}">
+            <img src="${item.image}" alt="${item.alt}"${item.imagePosition ? ` style="object-position:${item.imagePosition}"` : ''}>
             <span class="product-badge">${item.badge}</span>
             <button type="button" class="product-quick-add" data-add-to-bag="${item.id}" aria-label="${buyLabel} ${item.name}">
               ${buyLabel}
@@ -299,6 +306,7 @@
 
     function setFilter(nextFilter) {
       const valid = new Set(['all', ...CATALOG.map((item) => item.category)]);
+      if (CATALOG.some((item) => item.limited)) valid.add('limited');
       activeFilter = valid.has(nextFilter) ? nextFilter : 'all';
       filterBtns.forEach((btn) => {
         const isCurrent = btn.getAttribute('data-filter') === activeFilter;
