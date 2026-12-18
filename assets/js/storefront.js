@@ -9,6 +9,7 @@
   const bodyDataset = (document.body && document.body.dataset) ? document.body.dataset : {};
   const brandName = bodyDataset.brandName || 'Moon Dreams';
   const imagePrefix = bodyDataset.imagePrefix || '';
+  const buyLabel = bodyDataset.buyLabel || '+ Add to Bag';
 
   const RAW_CATALOG = [
     {
@@ -271,8 +272,8 @@
           <div class="product-media">
             <img src="${item.image}" alt="${item.alt}">
             <span class="product-badge">${item.badge}</span>
-            <button type="button" class="product-quick-add" data-add-to-bag="${item.id}" aria-label="Add ${item.name} to shopping bag">
-              + Add to Bag
+            <button type="button" class="product-quick-add" data-add-to-bag="${item.id}" aria-label="${buyLabel} ${item.name}">
+              ${buyLabel}
             </button>
           </div>
           <div class="product-info">
@@ -582,20 +583,43 @@
   }
 
   /* ==========================================================================
-     Testimonials Carousel (Concept 2)
+     Testimonials Carousel (Concept 2 — Seamless Infinite Loop)
      ========================================================================== */
   function initTestimonials() {
     const wrap = document.querySelector('[data-testimonials]');
     if (!wrap) return;
 
     const track = wrap.querySelector('[data-testimonials-track]');
-    const cards = Array.from(wrap.querySelectorAll('.testimonial-card'));
+    const originals = Array.from(wrap.querySelectorAll('.testimonial-card'));
     const prevBtn = wrap.querySelector('[data-test-prev]');
     const nextBtn = wrap.querySelector('[data-test-next]');
     const dotsWrap = wrap.querySelector('[data-test-dots]');
-    if (!track || !cards.length) return;
+    if (!track || !originals.length) return;
 
-    let index = 0;
+    const total = originals.length;
+    const cloneCount = Math.min(3, total);
+    const transitionCss = 'transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1)';
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Prepend clones of the last `cloneCount` cards and append clones of the first `cloneCount` cards
+    const headClones = originals.slice(-cloneCount).map((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.dataset.clone = 'true';
+      return clone;
+    });
+    const tailClones = originals.slice(0, cloneCount).map((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.dataset.clone = 'true';
+      return clone;
+    });
+
+    headClones.reverse().forEach((clone) => track.insertBefore(clone, track.firstChild));
+    tailClones.forEach((clone) => track.appendChild(clone));
+
+    let trackPos = cloneCount; // Starts at first real card (index 0)
+    let timer = null;
 
     function perView() {
       if (window.innerWidth <= 680) return 1;
@@ -603,39 +627,100 @@
       return 3;
     }
 
-    function maxIndex() {
-      return Math.max(0, cards.length - perView());
+    function activeRealIndex() {
+      return (((trackPos - cloneCount) % total) + total) % total;
     }
 
     function renderDots() {
       if (!dotsWrap) return;
-      const totalStops = maxIndex() + 1;
-      dotsWrap.innerHTML = Array.from({ length: totalStops }, (_, idx) => `
-        <button type="button" class="test-dot ${idx === index ? 'is-active' : ''}" data-test-dot="${idx}" aria-label="View testimonials set ${idx + 1}"></button>
+      const active = activeRealIndex();
+      dotsWrap.innerHTML = Array.from({ length: total }, (_, idx) => `
+        <button type="button" class="test-dot ${idx === active ? 'is-active' : ''}" data-test-dot="${idx}" aria-label="View testimonial ${idx + 1}"></button>
       `).join('');
     }
 
-    function update() {
-      index = Math.min(Math.max(index, 0), maxIndex());
+    function applyTransform(animate) {
       const stepPct = 100 / perView();
-      track.style.transform = `translateX(-${index * stepPct}%)`;
+      track.style.transition = animate && !reduceMotion ? transitionCss : 'none';
+      track.style.transform = `translateX(-${trackPos * stepPct}%)`;
+      if (!animate || reduceMotion) {
+        void track.offsetWidth;
+      }
       renderDots();
     }
 
-    if (prevBtn) prevBtn.addEventListener('click', () => { index = index <= 0 ? maxIndex() : index - 1; update(); });
-    if (nextBtn) nextBtn.addEventListener('click', () => { index = index >= maxIndex() ? 0 : index + 1; update(); });
+    function normalizePosition() {
+      if (trackPos >= cloneCount + total) {
+        trackPos -= total;
+        applyTransform(false);
+      } else if (trackPos < cloneCount) {
+        trackPos += total;
+        applyTransform(false);
+      }
+    }
+
+    function step(delta) {
+      // Snap back into the real range before stepping if rapid clicks occurred mid-transition
+      normalizePosition();
+      trackPos += delta;
+      applyTransform(true);
+    }
+
+    function stopAuto() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function startAuto() {
+      if (reduceMotion) return;
+      stopAuto();
+      timer = window.setInterval(() => step(1), 3500);
+    }
+
+    track.addEventListener('transitionend', (event) => {
+      if (event.target !== track || event.propertyName !== 'transform') return;
+      normalizePosition();
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        step(-1);
+        startAuto();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        step(1);
+        startAuto();
+      });
+    }
 
     if (dotsWrap) {
       dotsWrap.addEventListener('click', (event) => {
         const dot = event.target.closest('[data-test-dot]');
         if (!dot) return;
-        index = Number(dot.getAttribute('data-test-dot')) || 0;
-        update();
+        const targetIdx = Number(dot.getAttribute('data-test-dot')) || 0;
+        trackPos = cloneCount + targetIdx;
+        applyTransform(true);
+        startAuto();
       });
     }
 
-    window.addEventListener('resize', update);
-    update();
+    wrap.addEventListener('mouseenter', stopAuto);
+    wrap.addEventListener('mouseleave', startAuto);
+    wrap.addEventListener('focusin', stopAuto);
+    wrap.addEventListener('focusout', startAuto);
+
+    window.addEventListener('resize', () => {
+      normalizePosition();
+      applyTransform(false);
+    });
+
+    applyTransform(false);
+    startAuto();
   }
 
   /* ==========================================================================
