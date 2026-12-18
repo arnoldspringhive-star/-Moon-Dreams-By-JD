@@ -879,9 +879,9 @@
   border-radius: 28px;
   padding: 2.5rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 2.5rem;
-  align-items: center;
+  align-items: stretch;
 }
 
 .c2-inline-form {
@@ -901,17 +901,32 @@
   color: var(--noir);
 }
 
+.c2-formaloo-wrap {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.c2-formaloo-wrap .formaloo--root-container {
+  margin: -1.25rem -1.5rem 0 -1.75rem;
+  padding: 0;
+  width: calc(100% + 3.25rem);
+  min-height: 440px;
+}
+
 .c2-expert-media {
   border-radius: 22px;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  height: 100%;
+  min-height: 520px;
 }
 
 .c2-expert-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 90% top;
 }
 
 /* 4-Column White Footer + Warm Champagne Copyright Bar */
@@ -1303,6 +1318,8 @@
   }
 
   .c2-expert-media {
+    height: auto;
+    min-height: 0;
     aspect-ratio: 1 / 1;
   }
 
