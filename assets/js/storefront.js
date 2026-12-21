@@ -112,11 +112,14 @@
 
   const CATALOG = RAW_CATALOG.map((item) => {
     const isLimitedPiece = bodyDataset.includeLimited === 'true' && item.id === 'md-brown-tote';
+    const resolvedImage = imagePrefix
+      ? `${item.image.replace('../assets/images/', `../assets/images/${imagePrefix}`)}?v=20261221`
+      : item.image;
     return {
       ...item,
       badge: isLimitedPiece ? 'Limited Edition' : item.badge,
       limited: isLimitedPiece,
-      image: imagePrefix ? item.image.replace('../assets/images/', `../assets/images/${imagePrefix}`) : item.image,
+      image: resolvedImage,
       alt: bodyDataset.brandName
         ? item.alt.replace(/Moonstar(?:\s+Dreams)?\s+by\s+JD/gi, `${brandName} by JD`)
         : item.alt
